@@ -4,15 +4,9 @@ type FilterBarProps = {
   themes: string[]
   sourceType: string
   sourceTypes: string[]
-  verifyStatus: string
-  verifyStatuses: string[]
-  readingStatus: string
-  readingStatuses: string[]
   onQueryChange: (value: string) => void
   onThemeChange: (value: string) => void
   onSourceTypeChange: (value: string) => void
-  onVerifyStatusChange: (value: string) => void
-  onReadingStatusChange: (value: string) => void
   onClear: () => void
 }
 
@@ -55,22 +49,14 @@ export function FilterBar({
   themes,
   sourceType,
   sourceTypes,
-  verifyStatus,
-  verifyStatuses,
-  readingStatus,
-  readingStatuses,
   onQueryChange,
   onThemeChange,
   onSourceTypeChange,
-  onVerifyStatusChange,
-  onReadingStatusChange,
   onClear,
 }: FilterBarProps) {
   const hasActiveFilters =
     Boolean(query) ||
-    [theme, sourceType, verifyStatus, readingStatus].some(
-      (value) => value !== '全部',
-    )
+    [theme, sourceType].some((value) => value !== '全部')
 
   return (
     <section className="filter-bar" aria-label="书籍筛选">
@@ -115,18 +101,6 @@ export function FilterBar({
           value={sourceType}
           options={sourceTypes}
           onChange={onSourceTypeChange}
-        />
-        <FilterGroup
-          label="核验"
-          value={verifyStatus}
-          options={verifyStatuses}
-          onChange={onVerifyStatusChange}
-        />
-        <FilterGroup
-          label="阅读"
-          value={readingStatus}
-          options={readingStatuses}
-          onChange={onReadingStatusChange}
         />
       </div>
     </section>

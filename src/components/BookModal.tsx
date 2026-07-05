@@ -75,7 +75,6 @@ export function BookModal({ book, onClose }: BookModalProps) {
               {book.verifyStatus}
             </span>
             <span>难度 {book.difficulty}/5</span>
-            <span>{book.status}</span>
           </div>
 
           <div className="modal-tags">

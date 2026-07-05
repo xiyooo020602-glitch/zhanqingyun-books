@@ -65,12 +65,11 @@
 .brand {
   color: var(--ink);
   font: 700 0.88rem/1.2 Arial, sans-serif;
-  letter-spacing: 0.18em;
+  letter-spacing: 0;
   text-decoration: none;
 }
 
 .brand span {
-  margin: 0 0.15em;
   color: var(--green);
 }
 
@@ -1173,6 +1172,67 @@ footer p {
   }
 }
 
+@media (max-width: 768px) {
+  .book-badges {
+    display: flex;
+    min-width: 0;
+    gap: 4px;
+    flex-wrap: wrap;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .book-badges .book-topic {
+    max-width: 100%;
+    padding: 3px 7px;
+    border-radius: 99px;
+    overflow: visible;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .book-badges .book-topic:nth-of-type(n + 3) {
+    display: none;
+  }
+
+  .book-card-tags {
+    display: flex;
+    min-width: 0;
+    gap: 3px 5px;
+    flex-wrap: wrap;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .book-card-tags span {
+    white-space: nowrap;
+  }
+
+  .book-card-tags span:nth-child(n + 3) {
+    display: none;
+  }
+
+  .modal-tags {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .modal-tags .modal-theme {
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  .theme-shelf,
+  .theme-shelf-heading,
+  .shelf-books {
+    min-width: 0;
+  }
+}
+
 @media (max-width: 860px) {
   .workspace-grid {
     grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
@@ -1667,10 +1727,6 @@ footer p {
 
   .book-cover-wrap {
     width: 90px;
-  }
-
-  .book-badges .book-topic:nth-of-type(n + 2) {
-    display: none;
   }
 
   .book-modal {

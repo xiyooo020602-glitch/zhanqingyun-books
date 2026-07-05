@@ -36,13 +36,6 @@ export function BookCard({ book, index, onSelect }: BookCardProps) {
             </span>
           ))}
           <span className="source-type">{book.sourceType}</span>
-          <span
-            className={`verify-status ${
-              book.verifyStatus === '已核验' ? 'verified' : ''
-            }`}
-          >
-            {book.verifyStatus}
-          </span>
         </div>
         <h3>{book.title}</h3>
         <p className="book-author">{book.author}</p>

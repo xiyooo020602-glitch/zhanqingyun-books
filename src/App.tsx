@@ -15,8 +15,6 @@ function App() {
   const [query, setQuery] = useState('')
   const [theme, setTheme] = useState('全部')
   const [sourceType, setSourceType] = useState('全部')
-  const [verifyStatus, setVerifyStatus] = useState('全部')
-  const [readingStatus, setReadingStatus] = useState('全部')
   const [modalBook, setModalBook] = useState<Book | null>(null)
 
   const themes = useMemo(
@@ -24,15 +22,11 @@ function App() {
     [],
   )
   const sourceTypes = ['全部', '明确推荐', '公开提到', '引用讨论', '主题延伸']
-  const verifyStatuses = ['全部', '已核验', '待核验']
-  const readingStatuses = ['全部', '想读', '在读', '读过', '暂不确定']
 
   const clearFilters = () => {
     setQuery('')
     setTheme('全部')
     setSourceType('全部')
-    setVerifyStatus('全部')
-    setReadingStatus('全部')
   }
 
   const filteredBooks = useMemo(() => {
@@ -42,10 +36,6 @@ function App() {
       const matchesTheme = theme === '全部' || book.themes.includes(theme)
       const matchesSource =
         sourceType === '全部' || book.sourceType === sourceType
-      const matchesVerify =
-        verifyStatus === '全部' || book.verifyStatus === verifyStatus
-      const matchesReading =
-        readingStatus === '全部' || book.status === readingStatus
       const matchesQuery =
         !keyword ||
         [
@@ -61,12 +51,10 @@ function App() {
       return (
         matchesTheme &&
         matchesSource &&
-        matchesVerify &&
-        matchesReading &&
         matchesQuery
       )
     })
-  }, [query, readingStatus, sourceType, theme, verifyStatus])
+  }, [query, sourceType, theme])
 
   const selectBook = (book: Book) => {
     setModalBook(book)
@@ -78,7 +66,7 @@ function App() {
         <aside className="library-panel" aria-label="书籍档案与筛选">
           <header className="site-header">
             <a className="brand" href="#top" aria-label="返回首页">
-              ZQ<span>·</span>BOOKS
+              ZQY<span>·</span>BOOKS
             </a>
             <span className="header-note">阅读档案工作台</span>
           </header>
@@ -95,15 +83,9 @@ function App() {
             themes={themes}
             sourceType={sourceType}
             sourceTypes={sourceTypes}
-            verifyStatus={verifyStatus}
-            verifyStatuses={verifyStatuses}
-            readingStatus={readingStatus}
-            readingStatuses={readingStatuses}
             onQueryChange={setQuery}
             onThemeChange={setTheme}
             onSourceTypeChange={setSourceType}
-            onVerifyStatusChange={setVerifyStatus}
-            onReadingStatusChange={setReadingStatus}
             onClear={clearFilters}
           />
 
