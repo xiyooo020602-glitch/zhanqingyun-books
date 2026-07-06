@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Book } from '../data/books'
+import { getAssetUrl } from '../utils/assets'
 
 type BookCoverProps = {
   book: Book
@@ -14,7 +15,7 @@ export function BookCover({ book, size }: BookCoverProps) {
     <div className={`book-cover book-cover-${size}`}>
       {showImage ? (
         <img
-          src={book.cover}
+          src={getAssetUrl(book.cover)}
           alt={`${book.title}封面`}
           onError={() => setImageFailed(true)}
         />
